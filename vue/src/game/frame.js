@@ -5,7 +5,7 @@ import { canAttack, isBuilding, isBuilt, isUnit, stepToTarget, typeOf } from './
 import { ORDER_TYPES, removeOrder } from './events.js'
 import { advanceUnit, routeUnit } from './pathfinding.js'
 
-export const advanceFrame = (entities, events, dt, map) => {
+export const advanceFrame = (entities, events, dt, map, relations) => {
   let nextEntities = entities.map((entity) => ({ ...entity }))
   let nextEvents = events.map((event) => ({ ...event }))
   const byId = new Map(nextEntities.map((entity) => [entity.id, entity]))
@@ -21,7 +21,7 @@ export const advanceFrame = (entities, events, dt, map) => {
   // чтобы они не блокировали следующие события в очереди.
   const activate = (unit) => {
     let event = firstOrder(unit)
-    while (event?.type === ORDER_TYPES.ATTACK && !canAttack(unit, byId.get(event.targetId))) {
+    while (event?.type === ORDER_TYPES.ATTACK && !canAttack(unit, byId.get(event.targetId), relations)) {
       finish(event)
       event = firstOrder(unit)
     }
@@ -60,7 +60,7 @@ export const advanceFrame = (entities, events, dt, map) => {
   })
 
   // Движение и бой рассчитываются в одной симуляции, а не в SVG-компонентах.
-  nextEntities = advanceBattle(nextEntities, dt, map)
+  nextEntities = advanceBattle(nextEntities, dt, map, relations)
   const aliveIds = new Set(nextEntities.map((entity) => entity.id))
   nextEvents = nextEvents.filter((event) => aliveIds.has(event.unitId))
 
@@ -70,7 +70,7 @@ export const advanceFrame = (entities, events, dt, map) => {
 
     if (event.type === ORDER_TYPES.ATTACK) {
       // Атака завершается, когда цель погибла или перестала быть доступна.
-      if (!canAttack(unit, nextEntities.find((entity) => entity.id === event.targetId))) {
+      if (!canAttack(unit, nextEntities.find((entity) => entity.id === event.targetId), relations)) {
         finish(event)
         activate(unit)
       }

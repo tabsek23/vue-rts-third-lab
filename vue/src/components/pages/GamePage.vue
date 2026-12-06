@@ -44,6 +44,7 @@
           <span class="game-page__count">{{ row.units }} бойц. · {{ row.buildings }} зд.</span>
         </div>
       </div>
+      <DiplomacyPanel />
     </div>
 
     <div v-if="finished" class="game-page__result">
@@ -71,6 +72,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { useStore } from 'vuex'
+import DiplomacyPanel from '@/components/game/DiplomacyPanel.vue'
 import BuildPanel from '@/components/game/BuildPanel.vue'
 import GameField from '@/components/game/GameField.vue'
 import MiniMap from '@/components/game/MiniMap.vue'
