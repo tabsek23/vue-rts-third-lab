@@ -19,6 +19,7 @@
           <span>Ходьба: <strong>{{ type.speed }} кл/с</strong></span>
           <span>Атака: <strong>{{ type.attackSpeed }} уд/с</strong></span>
         </template>
+        <span>Обзор: <strong>{{ visionRadius(entity) }} кл.</strong></span>
         <span>Клетка: <strong>{{ cell }}</strong></span>
       </div>
 
@@ -85,6 +86,7 @@ import { useStore } from 'vuex'
 import { canAttack, isBuilt, isUnit, typeOf, UNIT_TYPES } from '@/game/entities'
 import { PHASES } from '@/store/game'
 import { attackRangeOf } from '@/game/combat'
+import { visionRadius } from '@/game/visibility'
 
 const SPAWN_COUNTS = [1, 5, 10]
 
