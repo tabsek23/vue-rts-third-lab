@@ -89,6 +89,7 @@ export default {
     viewport: { width: 0, height: 0 },
     placement: null,
     buildGroupId: 'group1',
+    relations: {},
   }),
   getters: {
     getMap: (state) => state.map,
@@ -153,6 +154,7 @@ export default {
         camera: createCamera(),
         placement: null,
         buildGroupId: 'group1',
+        relations: {},
       })
     },
     [MUTATIONS.SET_PHASE]: (state, phase) => {

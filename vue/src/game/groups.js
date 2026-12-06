@@ -11,6 +11,7 @@ export const createGroup = (index) => {
   const round = Math.ceil(index / TOTEMS.length)
   return {
     id: `group${index}`,
+    nationNumber: index,
     name: `Клан ${totem}${round > 1 ? ` ${round}` : ''}`,
     color: PALETTE[index - 1] ?? `hsl(${(index * 137.508) % 360} 70% 66%)`,
   }
