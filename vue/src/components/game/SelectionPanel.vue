@@ -13,6 +13,7 @@
       <div class="selection-panel__details">
         <span>Здоровье: <strong>{{ entity.hp }} / {{ type.maxHp }}</strong></span>
         <template v-if="entityIsUnit">
+          <span v-if="type.attack > 0">{{ type.attackRange > 1 ? 'Дальний бой' : 'Ближний бой' }} · Дальность: {{ attackRangeOf(entity) }} кл.</span>
           <span>Сила: <strong>{{ type.attack }}</strong></span>
           <span>Направление: <strong>{{ directionLabel }}</strong></span>
           <span>Ходьба: <strong>{{ type.speed }} кл/с</strong></span>
@@ -83,6 +84,7 @@ import { computed } from 'vue'
 import { useStore } from 'vuex'
 import { isBuilt, isUnit, typeOf, UNIT_TYPES } from '@/game/entities'
 import { PHASES } from '@/store/game'
+import { attackRangeOf } from '@/game/combat'
 
 const SPAWN_COUNTS = [1, 5, 10]
 
